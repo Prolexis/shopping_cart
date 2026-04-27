@@ -1,0 +1,63 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="fw-bold mb-4">{{ isEditing ? '✏️ Editar Producto' : '➕ Nuevo Producto' }}</h2>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <div class="card shadow-sm p-4">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre *</label>
+        <input type="text" formControlName="nombre" class="form-control" placeholder="Nombre del producto" />
+        <div class="text-danger small" *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+          Nombre requerido
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Descripción</label>
+        <textarea formControlName="descripcion" class="form-control" rows="3"
+                  placeholder="Describe el producto..."></textarea>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Precio ($) *</label>
+          <input type="number" formControlName="precio" class="form-control" step="0.01" min="0.01" />
+          <div class="text-danger small" *ngIf="form.get('precio')?.invalid && form.get('precio')?.touched">
+            Precio mayor a 0 requerido
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Stock *</label>
+          <input type="number" formControlName="stock" class="form-control" min="0" />
+          <div class="text-danger small" *ngIf="form.get('stock')?.invalid && form.get('stock')?.touched">
+            Stock requerido (≥ 0)
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Categoría</label>
+        <input type="text" formControlName="categoria" class="form-control"
+               placeholder="Ej: Electrónica, Ropa, Alimentos..." />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">URL de imagen</label>
+        <input type="text" formControlName="imagen_url" class="form-control" placeholder="https://..." />
+      </div>
+
+      <div class="form-check mb-4">
+        <input type="checkbox" formControlName="activo" class="form-check-input" id="activo" />
+        <label class="form-check-label" for="activo">Producto activo (visible en tienda)</label>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success flex-grow-1 btn-lg" [disabled]="loading">
+          {{ loading ? '⏳ Guardando...' : (isEditing ? '✔ Actualizar' : '✔ Crear Producto') }}
+        </button>
+        <a routerLink="/productos" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>

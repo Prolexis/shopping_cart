@@ -1,0 +1,29 @@
+<!-- Navbar solo cuando está autenticado -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow" *ngIf="authService.isAuthenticated()">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" routerLink="/productos">🛒 Mi Tienda</a>
+
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <a class="nav-link text-white" routerLink="/productos" routerLinkActive="active-link">
+        🛍️ Productos
+      </a>
+      <a class="nav-link text-white" routerLink="/carrito" routerLinkActive="active-link">
+        🛒 Carrito
+      </a>
+      <a class="nav-link text-white" routerLink="/pedidos" routerLinkActive="active-link">
+        📦 Pedidos
+      </a>
+      <a class="nav-link text-white" routerLink="/reportes" routerLinkActive="active-link"
+         *ngIf="authService.isAdmin()">
+        📄 Reportes
+      </a>
+      <span class="badge bg-secondary">
+        {{ authService.isAdmin() ? '👑 Admin' : '👤 Cliente' }}
+      </span>
+      <small class="text-white-50">{{ authService.currentUser?.nombre || authService.currentUser?.email }}</small>
+      <button class="btn btn-outline-light btn-sm" (click)="logout()">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>

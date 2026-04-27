@@ -1,0 +1,76 @@
+<div class="auth-container">
+  <div class="auth-card">
+
+    <div class="logo-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    </div>
+
+    <h2 class="card-title">Carrito de Compras</h2>
+    <p class="card-sub">Ingresa a tu cuenta para continuar</p>
+
+    <div class="roles-row">
+      <span class="role-badge badge-admin">Admin</span>
+      <span class="role-badge badge-client">Cliente</span>
+    </div>
+
+    <div class="alert alert-danger rounded-3 small" *ngIf="error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="field">
+        <label>Correo electronico</label>
+        <div class="input-wrap">
+          <input type="email" formControlName="email"
+                 class="form-control"
+                 [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+                 placeholder="tu@email.com">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div class="invalid-feedback"
+             *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Ingresa un email valido
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Contrasena</label>
+        <div class="input-wrap">
+          <input [type]="showPass ? 'text' : 'password'" formControlName="password"
+                 class="form-control"
+                 [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+                 placeholder="••••••••">
+          <svg class="input-icon eye-btn" (click)="showPass = !showPass"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div class="invalid-feedback"
+             *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Minimo 6 caracteres
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="loading">
+        <span class="spinner-border spinner-border-sm me-2" *ngIf="loading"></span>
+        {{ loading ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+    </form>
+
+    <div class="divider"><hr><span>o</span><hr></div>
+
+    <p class="register-row">
+      &iquest;No tienes cuenta?
+      <a routerLink="/auth/register">Registrate aqui</a>
+    </p>
+
+  </div>
+</div>

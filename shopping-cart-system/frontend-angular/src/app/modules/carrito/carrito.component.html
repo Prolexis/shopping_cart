@@ -1,0 +1,71 @@
+<div class="container mt-4" style="max-width: 800px;">
+  <h2 class="fw-bold mb-4">🛒 Mi Carrito</h2>
+
+  <div *ngIf="mensaje" [ngClass]="'alert alert-' + mensajeTipo">{{ mensaje }}</div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Cargando carrito...</p>
+  </div>
+
+  <ng-container *ngIf="!loading && carrito">
+    <!-- Vacío -->
+    <div *ngIf="carrito.items.length === 0" class="text-center py-5">
+      <div class="display-1">🛒</div>
+      <p class="text-muted fs-5">Tu carrito está vacío</p>
+      <a routerLink="/productos" class="btn btn-primary btn-lg mt-2">Ver productos</a>
+    </div>
+
+    <!-- Con items -->
+    <div *ngIf="carrito.items.length > 0">
+      <div class="card mb-2 shadow-sm" *ngFor="let item of carrito.items">
+        <div class="card-body py-3">
+          <div class="row align-items-center g-2">
+            <div class="col-md-5">
+              <h6 class="fw-bold mb-0">{{ item.nombre }}</h6>
+              <small class="text-muted">Precio: ${{ item.precio_unitario | number:'1.2-2' }}</small>
+            </div>
+            <div class="col-md-3">
+              <div class="input-group input-group-sm">
+                <button class="btn btn-outline-secondary"
+                        (click)="actualizarCantidad(item.id, item.cantidad - 1)"
+                        [disabled]="item.cantidad <= 1">−</button>
+                <span class="input-group-text fw-bold px-3">{{ item.cantidad }}</span>
+                <button class="btn btn-outline-secondary"
+                        (click)="actualizarCantidad(item.id, item.cantidad + 1)">+</button>
+              </div>
+            </div>
+            <div class="col-md-2 text-end">
+              <span class="fw-bold text-primary fs-6">${{ item.subtotal | number:'1.2-2' }}</span>
+            </div>
+            <div class="col-md-2 text-end">
+              <button class="btn btn-outline-danger btn-sm" (click)="eliminarItem(item.id)">
+                🗑️ Quitar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="card mt-4 shadow border-0" style="background: linear-gradient(135deg,#f8fbff,#e8f4fd)">
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <p class="mb-1 text-muted">{{ carrito.items.length }} producto(s) en el carrito</p>
+              <h3 class="mb-0">Total: <strong class="text-success">${{ carrito.total | number:'1.2-2' }}</strong></h3>
+            </div>
+            <div class="col-auto d-flex gap-2">
+              <a routerLink="/productos" class="btn btn-outline-primary">
+                ← Seguir comprando
+              </a>
+              <button class="btn btn-success btn-lg px-4" (click)="checkout()" [disabled]="procesando">
+                {{ procesando ? '⏳ Procesando...' : '✅ Confirmar compra' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
